@@ -1,5 +1,15 @@
 package com.ivy.home
 
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
+import androidx.compose.ui.res.painterResource
+import com.ivy.wallet.ui.theme.OnLime
+import com.ivy.wallet.ui.theme.Red
+
 import androidx.annotation.DrawableRes
 import androidx.compose.animation.ExperimentalAnimationApi
 import androidx.compose.animation.core.Spring
@@ -150,7 +160,7 @@ private fun HeaderStickyRow(
                         name,
                     )
                 } else {
-                    stringResource(R.string.hi)
+                    stringResource(R.string.home_welcome_back)
                 },
                 style = UI.typo.b1.style(
                     fontWeight = FontWeight.ExtraBold,
@@ -204,9 +214,6 @@ private fun HeaderStickyRow(
             onShowMonthModal()
         }
 
-        Spacer(Modifier.width(12.dp))
-
-        Spacer(Modifier.width(40.dp)) // settings menu button spacer
     }
 }
 
@@ -220,22 +227,12 @@ fun CashFlowInfo(
     hideBalance: Boolean,
     hideIncome: Boolean,
     onHiddenIncomeClick: () -> Unit,
-    onOpenMoreMenu: () -> Unit,
     onBalanceClick: () -> Unit,
     percentExpanded: Float,
     onHiddenBalanceClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    Column(
-        modifier = modifier
-            .verticalSwipeListener(
-                sensitivity = Constants.SWIPE_DOWN_THRESHOLD_OPEN_MORE_MENU,
-                state = rememberSwipeListenerState(),
-                onSwipeDown = {
-                    onOpenMoreMenu()
-                },
-            ),
-    ) {
+    Column(modifier = modifier) {
         BalanceRow(
             modifier = Modifier
                 .padding(horizontal = 20.dp)
@@ -279,7 +276,7 @@ fun CashFlowInfo(
                     currency,
                 ),
                 style = UI.typo.nB2.style(
-                    color = if (cashflow < 0) Gray else Green,
+                    color = if (cashflow < 0) Red else Green,
                 ),
             )
 
@@ -308,10 +305,8 @@ private fun IncomeExpenses(
         val nav = navigation()
 
         HeaderCard(
-            percentVisible = percentExpanded,
             icon = R.drawable.ic_income,
-            backgroundGradient = GradientGreen,
-            textColor = White,
+            accent = Green,
             label = stringResource(R.string.income),
             currency = currency,
             amount = monthlyIncome,
@@ -331,10 +326,8 @@ private fun IncomeExpenses(
         Spacer(Modifier.width(12.dp))
 
         HeaderCard(
-            percentVisible = percentExpanded,
             icon = R.drawable.ic_expense,
-            backgroundGradient = Gradient(UI.colors.pureInverse, UI.colors.gray),
-            textColor = UI.colors.pure,
+            accent = Red,
             label = stringResource(R.string.expenses),
             currency = currency,
             amount = monthlyExpenses.absoluteValue,
@@ -354,71 +347,58 @@ private fun IncomeExpenses(
 @Composable
 private fun RowScope.HeaderCard(
     @DrawableRes icon: Int,
-    backgroundGradient: Gradient,
-    percentVisible: Float,
-    textColor: Color,
+    accent: Color,
     label: String,
     currency: String,
     amount: Double,
     testTag: String,
     onClick: () -> Unit,
 ) {
+    val shape = RoundedCornerShape(24.dp)
     Column(
         modifier = Modifier
             .weight(1f)
-            .thenIf(percentVisible == 1f) {
-                drawColoredShadow(backgroundGradient.startColor)
-            }
-            .clip(UI.shapes.r4)
-            .background(backgroundGradient.asHorizontalBrush())
+            .clip(shape)
+            .background(accent.copy(alpha = if (UI.colors.isLight) 0.22f else 0.14f))
+            .border(1.dp, accent.copy(alpha = 0.35f), shape)
             .testTag(testTag)
-            .clickable(
-                onClick = onClick,
-            ),
+            .clickable(onClick = onClick)
+            .padding(16.dp),
     ) {
-        Spacer(Modifier.height(12.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Box(
+                modifier = Modifier
+                    .size(32.dp)
+                    .clip(CircleShape)
+                    .background(accent),
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    modifier = Modifier.size(18.dp),
+                    painter = painterResource(icon),
+                    contentDescription = null,
+                    tint = OnLime
+                )
+            }
 
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Spacer(Modifier.width(16.dp))
-
-            IvyIcon(
-                icon = icon,
-                tint = textColor,
-            )
-
-            Spacer(Modifier.width(4.dp))
+            Spacer(Modifier.width(10.dp))
 
             Text(
                 text = label,
                 style = UI.typo.c.style(
-                    color = textColor,
-                    fontWeight = FontWeight.ExtraBold,
+                    color = UI.colors.pureInverse,
+                    fontWeight = FontWeight.SemiBold,
                 ),
             )
         }
 
-        Spacer(Modifier.height(4.dp))
+        Spacer(Modifier.height(14.dp))
 
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .align(Alignment.CenterHorizontally),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Spacer(Modifier.width(20.dp))
-
-            AmountCurrencyB1(
-                amount = amount,
-                currency = currency,
-                textColor = textColor,
-                shortenBigNumbers = true,
-            )
-
-            Spacer(Modifier.width(4.dp))
-        }
-
-        Spacer(Modifier.height(20.dp))
+        AmountCurrencyB1(
+            amount = amount,
+            currency = currency,
+            textColor = UI.colors.pureInverse,
+            shortenBigNumbers = true,
+        )
     }
 }

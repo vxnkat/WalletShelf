@@ -1,5 +1,6 @@
 package com.ivy.legacy.ui.component.transaction
 
+import androidx.compose.foundation.border
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -115,6 +116,7 @@ fun TransactionCard(
                 }
             }
             .background(UI.colors.medium, UI.shapes.r4)
+            .border(1.dp, UI.colors.pureInverse.copy(alpha = 0.06f), UI.shapes.r4)
             .testTag("transaction_card")
     ) {
         // TODO: Optimize this

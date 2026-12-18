@@ -9,26 +9,26 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.core.graphics.ColorUtils
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val White = Color(0xFFFAFAFA)
+val White = Color(0xFFF6F8F3)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Black = Color(0xFF0D0D0D)
+val Black = Color(0xFF0F1318)
 
 // Primary
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Ivy = Color(0xFFB8E81F)
+val Ivy = Color(0xFFC6F135)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Purple = Color(0xFFB8E81F)
+val Purple = Color(0xFFC6F135)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Purple1 = Color(0xFFC34CFF)
+val Purple1 = Color(0xFF9D7BFF)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Purple2 = Color(0xFFFF4CFF)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Blue = Color(0xFF4CC3FF)
+val Blue = Color(0xFF6B8CFF)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Blue2 = Color(0xFF45E6E6)
@@ -37,22 +37,22 @@ val Blue2 = Color(0xFF45E6E6)
 val Blue3 = Color(0xFF457BE6)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Green = Color(0xFF14CC9E)
+val Green = Color(0xFF3DDC97)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Green2 = Color(0xFF45E67B)
+val Green2 = Color(0xFF5EE6A8)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Green3 = Color(0xFF96E645)
+val Green3 = Color(0xFF9BE86A)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Green4 = Color(0xFFC7E62E)
+val Green4 = Color(0xFFD2EE4B)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Yellow = Color(0xFFFFEE33)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Orange = Color(0xFFF29F30)
+val Orange = Color(0xFFFFB547)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Orange2 = Color(0xFFE67B45)
@@ -61,26 +61,26 @@ val Orange2 = Color(0xFFE67B45)
 val Orange3 = Color(0xFFFFC34C)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Red = Color(0xFFFF4060)
+val Red = Color(0xFFFF6F61)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Red2 = Color(0xFFE62E2E)
+val Red2 = Color(0xFFF2554A)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Red3 = Color(0xFFFF4CA6)
+val Red3 = Color(0xFFFF5CA8)
 
 // Light
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val IvyLight = Color(0xFFE3F7A0)
+val IvyLight = Color(0xFFE7FAA8)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Purple1Light = Color(0xFFEECCFF)
+val Purple1Light = Color(0xFFE0D6FF)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Purple2Light = Color(0xFFFFBFFF)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val BlueLight = Color(0xFFB3E6FF)
+val BlueLight = Color(0xFFD5DEFF)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Blue2Light = Color(0xFFB3FFFF)
@@ -89,7 +89,7 @@ val Blue2Light = Color(0xFFB3FFFF)
 val Blue3Light = Color(0xFFCCDDFF)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val GreenLight = Color(0xFFAAF2E0)
+val GreenLight = Color(0xFFBDF3DA)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Green2Light = Color(0xFF99FFBB)
@@ -104,7 +104,7 @@ val Green4Light = Color(0xFFEEFF99)
 val YellowLight = Color(0xFFFFF799)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val OrangeLight = Color(0xFFFFDEB3)
+val OrangeLight = Color(0xFFFFE4B0)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Orange2Light = Color(0xFFFFCCB3)
@@ -113,26 +113,26 @@ val Orange2Light = Color(0xFFFFCCB3)
 val Orange3Light = Color(0xFFFFDC99)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val RedLight = Color(0xFFFFCCD5)
+val RedLight = Color(0xFFFFD3CE)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Red2Light = Color(0xFFFFB3B3)
+val Red2Light = Color(0xFFFFC2BC)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Red3Light = Color(0xFFFFCCE6)
 
 // Dark
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val IvyDark = Color(0xFF4A5C0E)
+val IvyDark = Color(0xFF55690F)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Purple1Dark = Color(0xFF622680)
+val Purple1Dark = Color(0xFF41308F)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Purple2Dark = Color(0xFF802680)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val BlueDark = Color(0xFF266280)
+val BlueDark = Color(0xFF2A3A82)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Blue2Dark = Color(0xFF227373)
@@ -141,7 +141,7 @@ val Blue2Dark = Color(0xFF227373)
 val Blue3Dark = Color(0xFF223D73)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val GreenDark = Color(0xFF0A664F)
+val GreenDark = Color(0xFF14604A)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Green2Dark = Color(0xFF22733D)
@@ -156,7 +156,7 @@ val Green4Dark = Color(0xFF637317)
 val YellowDark = Color(0xFF807719)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val OrangeDark = Color(0xFF734B17)
+val OrangeDark = Color(0xFF6E4A12)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Orange2Dark = Color(0xFF66371F)
@@ -165,10 +165,10 @@ val Orange2Dark = Color(0xFF66371F)
 val Orange3Dark = Color(0xFF806226)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val RedDark = Color(0xFF801919)
+val RedDark = Color(0xFF7A2A24)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Red2Dark = Color(0xFF802030)
+val Red2Dark = Color(0xFF7A2A24)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Red3Dark = Color(0xFF802653)
@@ -178,19 +178,19 @@ val Red3Dark = Color(0xFF802653)
 val TrueBlack = Color(0xFF000000)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val MediumBlack = Color(0xFF1C1C1C)
+val MediumBlack = Color(0xFF192028)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Gray = Color(0xFF939199)
+val Gray = Color(0xFF8793A0)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val MediumWhite = Color(0xFFEFEEF0)
+val MediumWhite = Color(0xFFE6ECE2)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Transparent = Color(0x00000000)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val GradientGreen = Gradient(Green, Color(0xFF49F2C8))
+val GradientGreen = Gradient(Green, Color(0xFF7BF0BE))
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Immutable

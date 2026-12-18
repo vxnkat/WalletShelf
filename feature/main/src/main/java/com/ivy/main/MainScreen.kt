@@ -12,6 +12,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ivy.accounts.AccountsTab
+import com.ivy.base.legacy.Theme
 import com.ivy.base.model.TransactionType
 import com.ivy.home.HomeTab
 import com.ivy.legacy.IvyWalletPreview
@@ -19,7 +20,6 @@ import com.ivy.legacy.data.model.MainTab
 import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.utils.onScreenStart
 import com.ivy.main.analytics.AnalyticsTab
-import com.ivy.navigation.EditPlannedScreen
 import com.ivy.navigation.EditTransactionScreen
 import com.ivy.navigation.MainScreen
 import com.ivy.navigation.navigation
@@ -45,7 +45,8 @@ fun BoxWithConstraintsScope.MainScreen(screen: MainScreen) {
         tab = ivyContext.mainTab,
         baseCurrency = currency,
         selectTab = viewModel::selectTab,
-        onCreateAccount = viewModel::createAccount
+        onCreateAccount = viewModel::createAccount,
+        onSetTheme = viewModel::setTheme
     )
 }
 
@@ -60,6 +61,7 @@ private fun BoxWithConstraintsScope.UI(
 
     selectTab: (MainTab) -> Unit,
     onCreateAccount: (CreateAccountData) -> Unit,
+    onSetTheme: (Theme) -> Unit,
 ) {
     when (tab) {
         MainTab.HOME -> HomeTab()
@@ -68,11 +70,14 @@ private fun BoxWithConstraintsScope.UI(
     }
 
     var accountModalData: AccountModalData? by remember { mutableStateOf(null) }
+    var moreVisible by remember { mutableStateOf(false) }
 
     val nav = navigation()
     BottomBar(
         tab = tab,
+        moreOpen = moreVisible,
         selectTab = selectTab,
+        onOpenMore = { moreVisible = true },
 
         onAddIncome = {
             nav.navigateTo(
@@ -98,15 +103,6 @@ private fun BoxWithConstraintsScope.UI(
                 )
             )
         },
-        onAddPlannedPayment = {
-            nav.navigateTo(
-                EditPlannedScreen(
-                    type = TransactionType.EXPENSE,
-                    plannedPaymentRuleId = null
-                )
-            )
-        },
-
         showAddAccountModal = {
             accountModalData = AccountModalData(
                 account = null,
@@ -115,6 +111,13 @@ private fun BoxWithConstraintsScope.UI(
             )
         }
     )
+
+    if (moreVisible) {
+        MoreSheet(
+            onDismiss = { moreVisible = false },
+            onSetTheme = onSetTheme
+        )
+    }
 
     AccountModal(
         modal = accountModalData,
@@ -137,7 +140,8 @@ private fun PreviewMainScreen() {
             tab = MainTab.HOME,
             baseCurrency = "BGN",
             selectTab = {},
-            onCreateAccount = { }
+            onCreateAccount = { },
+            onSetTheme = {}
         )
     }
 }

@@ -87,16 +87,10 @@ fun BoxWithConstraintsScope.HomeUi(
     val ivyContext = ivyWalletCtx()
 
     var bufferModalData: BufferModalData? by remember { mutableStateOf(null) }
-    var currencyModalVisible by remember { mutableStateOf(false) }
     var choosePeriodModal: ChoosePeriodModalData? by remember {
         mutableStateOf(null)
     }
-    var moreMenuExpanded by remember { mutableStateOf(ivyContext.moreMenuExpanded) }
     var skipAllModalVisible by remember { mutableStateOf(false) }
-    val setMoreMenuExpanded = { expanded: Boolean ->
-        moreMenuExpanded = expanded
-        ivyContext.setMoreMenuExpanded(expanded)
-    }
 
     val baseCurrency = uiState.baseData.baseCurrency
 
@@ -104,23 +98,6 @@ fun BoxWithConstraintsScope.HomeUi(
         modifier = modifier
             .fillMaxSize()
             .systemBarsPadding()
-            .verticalSwipeListener(
-                sensitivity = Constants.SWIPE_DOWN_THRESHOLD_OPEN_MORE_MENU,
-                state = rememberSwipeListenerState(),
-                onSwipeDown = {
-                    setMoreMenuExpanded(true)
-                }
-            )
-            .horizontalSwipeListener(
-                sensitivity = SWIPE_HORIZONTAL_THRESHOLD,
-                state = rememberSwipeListenerState(),
-                onSwipeLeft = {
-                    ivyContext.selectMainTab(MainTab.ACCOUNTS)
-                },
-                onSwipeRight = {
-                    ivyContext.selectMainTab(MainTab.ACCOUNTS)
-                }
-            )
     ) {
         val listState = rememberScrollPositionListState(
             key = "home_lazy_column",
@@ -164,8 +141,13 @@ fun BoxWithConstraintsScope.HomeUi(
                 onEvent(HomeEvent.SetExpanded(it))
             },
             balance = uiState.balance,
-            onOpenMoreMenu = {
-                setMoreMenuExpanded(true)
+            buffer = uiState.buffer.amount.toDouble(),
+            onBufferClick = {
+                bufferModalData = BufferModalData(
+                    balance = uiState.balance.toDouble(),
+                    currency = baseCurrency,
+                    buffer = uiState.buffer.amount.toDouble()
+                )
             },
             onBalanceClick = {
                 onEvent(HomeEvent.BalanceClick)
@@ -212,28 +194,6 @@ fun BoxWithConstraintsScope.HomeUi(
         )
     }
 
-    MoreMenu(
-        expanded = moreMenuExpanded,
-        theme = uiState.theme,
-        balance = uiState.balance.toDouble(),
-        currency = baseCurrency,
-        buffer = uiState.buffer.amount.toDouble(),
-        onSwitchTheme = {
-            onEvent(HomeEvent.SwitchTheme)
-        },
-        setExpanded = setMoreMenuExpanded,
-        onBufferClick = {
-            bufferModalData = BufferModalData(
-                balance = uiState.balance.toDouble(),
-                currency = baseCurrency,
-                buffer = uiState.buffer.amount.toDouble()
-            )
-        },
-        onCurrencyClick = {
-            currencyModalVisible = true
-        }
-    )
-
     BufferModal(
         modal = bufferModalData,
         dismiss = {
@@ -241,18 +201,6 @@ fun BoxWithConstraintsScope.HomeUi(
         },
         onBufferChanged = forward<Double>() then2 {
             HomeEvent.SetBuffer(it)
-        } then2 onEvent
-    )
-
-    CurrencyModal(
-        title = stringResource(R.string.set_currency),
-        initialCurrency = IvyCurrency.fromCode(baseCurrency),
-        visible = currencyModalVisible,
-        dismiss = {
-            currencyModalVisible = false
-        },
-        onSetCurrency = forward<String>() then2 {
-            HomeEvent.SetCurrency(it)
         } then2 onEvent
     )
 
@@ -303,7 +251,8 @@ fun HomeLazyColumn(
     setUpcomingExpanded: (Boolean) -> Unit,
     setOverdueExpanded: (Boolean) -> Unit,
 
-    onOpenMoreMenu: () -> Unit,
+    buffer: Double,
+    onBufferClick: () -> Unit,
     onBalanceClick: () -> Unit,
 
     onPayOrGet: (Transaction) -> Unit,
@@ -349,7 +298,6 @@ fun HomeLazyColumn(
                 monthlyIncome = stats.income.toDouble(),
                 monthlyExpenses = stats.expense.toDouble(),
 
-                onOpenMoreMenu = onOpenMoreMenu,
                 onBalanceClick = onBalanceClick,
                 onHiddenBalanceClick = onHiddenBalanceClick,
                 percentExpanded = 1f,
@@ -361,6 +309,15 @@ fun HomeLazyColumn(
             Spacer(Modifier.height(16.dp))
 
             TransactionsDividerLine()
+        }
+
+        item {
+            SavingsGoalCard(
+                buffer = buffer,
+                balance = balance.toDouble(),
+                currency = baseData.baseCurrency,
+                onClick = onBufferClick
+            )
         }
 
         item {

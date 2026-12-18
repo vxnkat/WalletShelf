@@ -11,7 +11,7 @@
 No account. No ads. No tracking. No internet permission. Just one native Android app.
 
 <p>
-  <img src="https://img.shields.io/badge/version-1.0.0-0D0D0D?style=flat-square&labelColor=84CC16" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/version-1.0.1-0D0D0D?style=flat-square&labelColor=84CC16" alt="Version 1.0.1">
   <img src="https://img.shields.io/badge/Android-9.0%2B-0D0D0D?style=flat-square&labelColor=84CC16" alt="Android 9.0+">
   <img src="https://img.shields.io/badge/privacy-100%25%20offline-0D0D0D?style=flat-square&labelColor=84CC16" alt="Offline">
   <img src="https://img.shields.io/badge/license-GPL--3.0-0D0D0D?style=flat-square&labelColor=84CC16" alt="GPL 3.0">
@@ -36,7 +36,18 @@ Your financial information stays on your device. You decide when and where to ex
 
 **Private by architecture. Simple by design.**
 
-## What's new in v1.0.0
+## What's new in v1.0.1
+
+A complete visual refresh and a simpler way to get around.
+
+- **New look:** a fresh "Ink & Volt" palette with ink-blue dark surfaces, a lime brand colour, mint for income, coral for expenses and violet as the second accent, reworked for both Light and Dark themes. Poppins is now the font everywhere.
+- **New bottom bar:** four balanced tabs (Home, Analytics, Accounts, More) with clear active states and smooth transitions.
+- **More tab:** the arrow menu in the top-right corner is gone. Settings, Categories, Planned payments, Budgets, Loans, Reports, Search, the Theme switch and Share now open from the More tab.
+- **Compact "+" button:** it sits at the bottom-right above the bar and opens a labelled menu with Add income, Add expense and Account transfer.
+- **Cleaner Home:** tonal income and expense cards, a friendly greeting, and the Savings goal card now lives on Home.
+- **Unified cards:** account and transaction cards share the same shape, border and spacing.
+
+## What was new in v1.0.0
 
 The first official WalletShelf release introduces its own identity, refined interface and additional functionality.
 
@@ -144,15 +155,15 @@ Never commit your keystore, passwords or signing credentials to the repository.
 
 WalletShelf uses GitHub Actions for automated Android builds.
 
-- **Main branch:** Every commit pushed to `main` builds a signed APK and refreshes the `Latest build` pre-release, provided the workflow is configured for this behaviour.
-- **Version releases:** Publishing a version tag triggers the corresponding release build.
+- **Manual releases only:** nothing is built when you push code. Open **Actions → Build APK → Run workflow**, keep `main`, and enter a new version tag such as `v1.0.1`.
+- **What it does:** the workflow builds a signed APK, creates the tag at that exact commit and publishes a GitHub Release with `WalletShelf-<tag>.apk` and colour-coded release notes.
 
 Example version naming:
 
 | Version | Purpose |
 |:--|:--|
 | `v1.0.0` | Initial release |
-| `v1.0.1` | Bug fixes |
+| `v1.0.1` | UI overhaul |
 | `v1.1.0` | Feature updates |
 | `v2.0.0` | Major release |
 

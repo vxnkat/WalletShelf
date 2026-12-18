@@ -15,90 +15,90 @@ import androidx.core.graphics.ColorUtils
 import com.ivy.design.l0_system.UI
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val White = Color(0xFFFAFAFA)
+val White = Color(0xFFF6F8F3)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Black = Color(0xFF0D0D0D)
+val Black = Color(0xFF0F1318)
 
 // Text and icons that sit on top of the lime brand colour
-val OnLime = Color(0xFF0D0D0D)
+val OnLime = Color(0xFF0F1318)
 
 // Primary
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Ivy = Color(0xFFB8E81F)
+val Ivy = Color(0xFFC6F135)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Blue = Color(0xFF4CC3FF)
+val Blue = Color(0xFF6B8CFF)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Green = Color(0xFF14CC9E)
+val Green = Color(0xFF3DDC97)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Orange = Color(0xFFF29F30)
+val Orange = Color(0xFFFFB547)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Red = Color(0xFFFF4060)
+val Red = Color(0xFFFF6F61)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Red3 = Color(0xFFFF4CA6)
+val Red3 = Color(0xFFFF5CA8)
 
 // Light
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val IvyLight = Color(0xFFE3F7A0)
+val IvyLight = Color(0xFFE7FAA8)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val GreenLight = Color(0xFFAAF2E0)
+val GreenLight = Color(0xFFBDF3DA)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val OrangeLight = Color(0xFFFFDEB3)
+val OrangeLight = Color(0xFFFFE4B0)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val RedLight = Color(0xFFFFCCD5)
+val RedLight = Color(0xFFFFD3CE)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Red3Light = Color(0xFFFFCCE6)
 
 // Dark
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val IvyDark = Color(0xFF4A5C0E)
+val IvyDark = Color(0xFF55690F)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Purple1Dark = Color(0xFF622680)
+val Purple1Dark = Color(0xFF41308F)
 
-val Purple = Color(0xFFB8E81F)
-
-@Deprecated("Old design system. Use `:ivy-design` and Material3")
-val GreenDark = Color(0xFF0A664F)
+val Purple = Color(0xFFC6F135)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val OrangeDark = Color(0xFF734B17)
+val GreenDark = Color(0xFF14604A)
+
+@Deprecated("Old design system. Use `:ivy-design` and Material3")
+val OrangeDark = Color(0xFF6E4A12)
 // --------------------------------------------------------------------------------------------------
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val MediumBlack = Color(0xFF1C1C1C)
+val MediumBlack = Color(0xFF192028)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Gray = Color(0xFF939199)
+val Gray = Color(0xFF8793A0)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val MediumWhite = Color(0xFFEFEEF0)
+val MediumWhite = Color(0xFFE6ECE2)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Transparent = Color(0x00000000)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val GradientRed = Gradient(Red, Color(0xFFFF99AB))
+val GradientRed = Gradient(Red, Color(0xFFFFA79D))
 
-val GradientPurple = Gradient(Purple, Color(0xFFD9F76A))
+val GradientPurple = Gradient(Purple, Color(0xFFE0FA7A))
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val GradientGreen = Gradient(Green, Color(0xFF49F2C8))
+val GradientGreen = Gradient(Green, Color(0xFF7BF0BE))
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val GradientOrangeRevert = Gradient(Color(0xFFF2CD9E), Orange)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val GradientIvy = Gradient(Ivy, Color(0xFFD9F76A))
+val GradientIvy = Gradient(Ivy, Color(0xFFE0FA7A))
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 fun Modifier.gradientCutBackgroundTop(

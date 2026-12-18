@@ -1,96 +1,98 @@
 package com.ivy.main
 
 import androidx.annotation.DrawableRes
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleIn
+import androidx.compose.animation.scaleOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import com.ivy.design.l0_system.UI
 import com.ivy.design.l0_system.style
-import com.ivy.design.utils.thenIf
 import com.ivy.legacy.data.model.MainTab
-import com.ivy.legacy.ivyWalletCtx
 import com.ivy.legacy.utils.clickableNoIndication
-import com.ivy.legacy.utils.densityScope
-import com.ivy.legacy.utils.lerp
-import com.ivy.legacy.utils.navigationBarInset
 import com.ivy.legacy.utils.rememberInteractionSource
-import com.ivy.legacy.utils.springBounceFast
-import com.ivy.legacy.utils.toDensityDp
-import com.ivy.legacy.utils.toDensityPx
 import com.ivy.ui.R
-import com.ivy.wallet.ui.theme.Gradient
-import com.ivy.wallet.ui.theme.GradientGreen
-import com.ivy.wallet.ui.theme.GradientIvy
-import com.ivy.wallet.ui.theme.OnLime
+import com.ivy.wallet.ui.theme.Blue
+import com.ivy.wallet.ui.theme.Green
 import com.ivy.wallet.ui.theme.Ivy
-import com.ivy.wallet.ui.theme.White
-import com.ivy.wallet.ui.theme.components.IvyCircleButton
-import com.ivy.wallet.ui.theme.components.IvyIcon
-import com.ivy.wallet.ui.theme.components.IvyOutlinedButton
-import com.ivy.wallet.ui.theme.gradientExpenses
+import com.ivy.wallet.ui.theme.OnLime
+import com.ivy.wallet.ui.theme.Red
 import com.ivy.wallet.ui.theme.modal.AddModalBackHandling
-import com.ivy.wallet.ui.theme.pureBlur
 import java.util.UUID
-import kotlin.math.abs
-import kotlin.math.roundToInt
 
-val TRN_BUTTON_CLICK_AREA_HEIGHT = 150.dp
-val FAB_BUTTON_SIZE = 56.dp
+/** Height of the navigation bar, without the system gesture area. */
+val NAV_BAR_HEIGHT = 64.dp
+
+/** The compact "+" button. */
+val FAB_BUTTON_SIZE = 52.dp
+
+/** Lime on a light background is hard to read, so the light theme uses a deeper olive. */
+@Composable
+internal fun brandColor(): Color = if (UI.colors.isLight) Color(0xFF4F6B00) else Ivy
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable
 fun BoxWithConstraintsScope.BottomBar(
     tab: MainTab,
+    moreOpen: Boolean,
     selectTab: (MainTab) -> Unit,
+    onOpenMore: () -> Unit,
 
     onAddIncome: () -> Unit,
     onAddExpense: () -> Unit,
     onAddTransfer: () -> Unit,
-    onAddPlannedPayment: () -> Unit,
 
     showAddAccountModal: () -> Unit,
 ) {
-    val ivyContext = ivyWalletCtx()
-
     var expanded by remember { mutableStateOf(false) }
 
     val modalId = remember { UUID.randomUUID() }
-
     AddModalBackHandling(
         modalId = modalId,
         visible = expanded
@@ -98,564 +100,304 @@ fun BoxWithConstraintsScope.BottomBar(
         expanded = false
     }
 
-    val screenHeightDp = densityScope { ivyContext.screenHeight.toDp() }
-    val expandedBackgroundOffset by animateDpAsState(
-        targetValue = if (expanded) 0.dp else screenHeightDp,
-        animationSpec = springBounceFast()
-    )
-
-    val fabRotation by animateFloatAsState(
-        targetValue = if (expanded) 45f else 0f,
-        animationSpec = springBounceFast()
-    )
-
-    val buttonsShownPercent by animateFloatAsState(
-        targetValue = if (expanded) 1f else 0f,
-        animationSpec = springBounceFast()
-    )
-
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .align(Alignment.BottomCenter)
-            .background(pureBlur())
-            .alpha(1f - buttonsShownPercent)
-            .navigationBarsPadding()
-            .clickableNoIndication(rememberInteractionSource()) {
-                // consume click
-            },
-        verticalAlignment = Alignment.CenterVertically
-    ) {
-        // Lime on a light background is hard to read, so the light theme uses a deeper olive
-        val selectedColor = if (UI.colors.isLight) Color(0xFF5E7A00) else Ivy
-
-        Tab(
-            icon = R.drawable.ic_home,
-            name = stringResource(R.string.home),
-            selected = tab == MainTab.HOME,
-            selectedColor = selectedColor,
-            weight = 0.9f
-        ) {
-            selectTab(MainTab.HOME)
-        }
-
-        Tab(
-            icon = R.drawable.ic_analytics,
-            name = stringResource(R.string.analytics),
-            selected = tab == MainTab.ANALYTICS,
-            selectedColor = selectedColor,
-            weight = 1.3f
-        ) {
-            selectTab(MainTab.ANALYTICS)
-        }
-
-        Spacer(Modifier.width(FAB_BUTTON_SIZE))
-
-        Tab(
-            icon = R.drawable.ic_accounts,
-            name = stringResource(R.string.accounts),
-            selected = tab == MainTab.ACCOUNTS,
-            selectedColor = selectedColor,
-            weight = 2.2f
-        ) {
-            selectTab(MainTab.ACCOUNTS)
-        }
+    // opening the More sheet closes the action menu
+    LaunchedEffect(moreOpen) {
+        if (moreOpen) expanded = false
     }
 
-    if (expandedBackgroundOffset < screenHeightDp) {
-        Spacer(
+    // Dim the screen behind the action menu. Tap anywhere to close it.
+    val scrimAlpha by animateFloatAsState(
+        targetValue = if (expanded) 0.9f else 0f,
+        animationSpec = tween(180),
+        label = "scrim"
+    )
+    if (scrimAlpha > 0.01f) {
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .offset(y = expandedBackgroundOffset)
-                .background(UI.colors.pure.copy(alpha = 0.95f))
-                .clickableNoIndication(rememberInteractionSource()) {
-                    // consume click, do nothing
-                }
                 .zIndex(100f)
+                .background(UI.colors.pure.copy(alpha = scrimAlpha))
+                .clickableNoIndication(rememberInteractionSource()) {
+                    expanded = false
+                }
         )
     }
 
-    // ------------------------------------ BUTTONS--------------------------------------------------
-    val fabStartX = ivyContext.screenWidth / 2 - FAB_BUTTON_SIZE.toDensityPx() / 2
-    val fabStartY = ivyContext.screenHeight - navigationBarInset() -
-            30.dp.toDensityPx() - FAB_BUTTON_SIZE.toDensityPx()
-
-    TransactionButtons(
-        buttonsShownPercent = buttonsShownPercent,
-
-        fabStartX = fabStartX,
-        fabStartY = fabStartY,
-
-        onAddIncome = onAddIncome,
-        onAddExpense = onAddExpense,
-        onAddTransfer = onAddTransfer,
-        onAddPlannedPayment = onAddPlannedPayment
+    NavBar(
+        modifier = Modifier
+            .align(Alignment.BottomCenter)
+            .zIndex(50f),
+        tab = tab,
+        moreOpen = moreOpen,
+        selectTab = {
+            expanded = false
+            selectTab(it)
+        },
+        onOpenMore = {
+            expanded = false
+            onOpenMore()
+        }
     )
 
-    var dragOffset by remember {
-        mutableStateOf(Offset.Zero)
-    }
-    // + & x button
-    IvyCircleButton(
+    // "+" button and its action menu, bottom-right above the navigation bar
+    Column(
         modifier = Modifier
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = fabStartX.roundToInt(),
-                        y = fabStartY.roundToInt()
-                    )
-                }
-            }
-            .size(FAB_BUTTON_SIZE)
-            .rotate(fabRotation)
+            .align(Alignment.BottomEnd)
             .zIndex(200f)
-            .thenIf(tab != MainTab.ACCOUNTS) {
-                pointerInput(Unit) {
-                    detectDragGestures(
-                        onDragCancel = {
-                            dragOffset = Offset.Zero
-                        },
-                        onDragEnd = {
-                            dragOffset = Offset.Zero
-                        },
-                        onDrag = { _, dragAmount ->
-                            dragOffset += dragAmount
-
-                            val horizontalThreshold = 40
-                            val verticalThreshold = 60
-
-                            when {
-                                abs(dragOffset.x) < horizontalThreshold &&
-                                        dragOffset.y < -verticalThreshold -> {
-                                    // swipe up
-                                    dragOffset = Offset.Zero // prevent double open of the screen
-                                    onAddExpense()
-                                }
-
-                                dragOffset.x < -horizontalThreshold &&
-                                        dragOffset.y < -verticalThreshold -> {
-                                    // swipe up left
-                                    dragOffset = Offset.Zero // prevent double open of the screen
-                                    onAddIncome()
-                                }
-
-                                dragOffset.x > horizontalThreshold &&
-                                        dragOffset.y < -verticalThreshold -> {
-                                    // swipe up right
-                                    dragOffset = Offset.Zero // prevent double open of the screen
-                                    onAddTransfer()
-                                }
-                            }
-                        }
-                    )
-                }
-            }
-            .testTag("fab_add"),
-        backgroundPadding = 8.dp,
-        icon = R.drawable.ic_add,
-        backgroundGradient = when (tab) {
-            MainTab.HOME, MainTab.ANALYTICS -> {
-                if (!expanded) GradientIvy else Gradient.solid(UI.colors.gray)
-            }
-
-            MainTab.ACCOUNTS -> {
-                GradientIvy
-            }
-        },
-        hasShadow = !expanded,
-        tint = if (expanded) White else OnLime
+            .navigationBarsPadding()
+            .padding(end = 16.dp, bottom = NAV_BAR_HEIGHT + 16.dp),
+        horizontalAlignment = Alignment.End,
+        verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-        when (tab) {
-            MainTab.HOME, MainTab.ANALYTICS -> {
-                expanded = !expanded
-            }
-
-            MainTab.ACCOUNTS -> {
-                showAddAccountModal()
-            }
-        }
-    }
-}
-
-@Composable
-private fun TransactionButtons(
-    buttonsShownPercent: Float,
-
-    fabStartX: Float,
-    fabStartY: Float,
-
-    onAddIncome: () -> Unit,
-    onAddExpense: () -> Unit,
-    onAddTransfer: () -> Unit,
-    onAddPlannedPayment: () -> Unit,
-) {
-    val ivyContext = ivyWalletCtx()
-
-    val bH = 48.dp
-    val bV = 20.dp // 24.dp
-    val bCenterV = 74.dp // 80.dp
-
-    if (buttonsShownPercent > 0.01f) {
-        val buttonLeftX = bH.toDensityPx()
-        val buttonRightX = ivyContext.screenWidth - bH.toDensityPx() - FAB_BUTTON_SIZE.toDensityPx()
-
-        val sideButtonsY = fabStartY - bV.toDensityPx() - FAB_BUTTON_SIZE.toDensityPx()
-        val buttonCenterY = fabStartY - bCenterV.toDensityPx() - FAB_BUTTON_SIZE.toDensityPx()
-
-        val clickAreaWidth = ivyContext.screenWidth / 3
-
-        IvyOutlinedButton(
-            modifier = Modifier
-                .layout { measurable, constraints ->
-                    val placealbe = measurable.measure(constraints)
-                    layout(placealbe.width, placealbe.height) {
-                        placealbe.place(
-                            x = ivyContext.screenWidth / 2 - placealbe.width / 2,
-                            y = buttonCenterY.roundToInt() - 48.dp.roundToPx() - placealbe.height - FAB_BUTTON_SIZE.roundToPx()
-                        )
+        AnimatedVisibility(
+            visible = expanded,
+            enter = fadeIn(tween(160)) +
+                    slideInVertically(tween(220)) { it / 4 } +
+                    scaleIn(tween(220), initialScale = 0.92f),
+            exit = fadeOut(tween(120)) +
+                    slideOutVertically(tween(160)) { it / 4 } +
+                    scaleOut(tween(160), targetScale = 0.92f)
+        ) {
+            Column(
+                horizontalAlignment = Alignment.End,
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                if (tab == MainTab.ACCOUNTS) {
+                    ActionItem(
+                        label = stringResource(R.string.fab_add_account),
+                        icon = R.drawable.ic_accounts,
+                        color = Ivy,
+                        testTag = "fab_action_account"
+                    ) {
+                        expanded = false
+                        showAddAccountModal()
                     }
                 }
-                .padding(horizontal = 8.dp)
-                .alpha(buttonsShownPercent)
-                .zIndex(200f),
-            iconStart = R.drawable.ic_planned_payments,
-            text = stringResource(R.string.add_planned_payment),
-            solidBackground = true
-        ) {
-            onAddPlannedPayment()
+                ActionItem(
+                    label = stringResource(R.string.fab_add_income),
+                    icon = R.drawable.ic_income,
+                    color = Green,
+                    testTag = "fab_action_income"
+                ) {
+                    expanded = false
+                    onAddIncome()
+                }
+                ActionItem(
+                    label = stringResource(R.string.fab_add_expense),
+                    icon = R.drawable.ic_expense,
+                    color = Red,
+                    testTag = "fab_action_expense"
+                ) {
+                    expanded = false
+                    onAddExpense()
+                }
+                ActionItem(
+                    label = stringResource(R.string.fab_account_transfer),
+                    icon = R.drawable.ic_transfer,
+                    color = Blue,
+                    testTag = "fab_action_transfer"
+                ) {
+                    expanded = false
+                    onAddTransfer()
+                }
+            }
         }
 
-        // Add INCOME ------------------------------------------------------------------------------
-        AddIncomeButton(
-            buttonsShownPercent = buttonsShownPercent,
-            fabStartX = fabStartX,
-            fabStartY = fabStartY,
-            buttonLeftX = buttonLeftX,
-            sideButtonsY = sideButtonsY,
-            clickAreaWidth = clickAreaWidth,
-            onAddIncome = onAddIncome
+        val rotation by animateFloatAsState(
+            targetValue = if (expanded) 45f else 0f,
+            animationSpec = tween(220),
+            label = "fabRotation"
         )
-        // Add INCOME ------------------------------------------------------------------------------
-
-        // Add EXPENSE ------------------------------------------------------------------------------
-        AddExpenseButton(
-            buttonsShownPercent = buttonsShownPercent,
-            fabStartX = fabStartX,
-            fabStartY = fabStartY,
-            buttonCenterY = buttonCenterY,
-            clickAreaWidth = clickAreaWidth,
-            onAddExpense = onAddExpense
-        )
-        // Add EXPENSE ------------------------------------------------------------------------------
-
-        // Add TRANSFER ----------------------------------------------------------------------------
-        AddTransferButton(
-            buttonsShownPercent = buttonsShownPercent,
-            fabStartX = fabStartX,
-            fabStartY = fabStartY,
-            buttonRightX = buttonRightX,
-            sideButtonsY = sideButtonsY,
-            clickAreaWidth = clickAreaWidth,
-            onAddTransfer = onAddTransfer
-        )
-        // Add TRANSFER ----------------------------------------------------------------------------
+        Box(
+            modifier = Modifier
+                .size(FAB_BUTTON_SIZE)
+                .shadow(
+                    elevation = if (expanded) 0.dp else 8.dp,
+                    shape = CircleShape,
+                    ambientColor = Ivy,
+                    spotColor = Ivy
+                )
+                .clip(CircleShape)
+                .background(Ivy)
+                .clickable { expanded = !expanded }
+                .testTag("fab_add"),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                modifier = Modifier
+                    .size(26.dp)
+                    .rotate(rotation),
+                painter = painterResource(R.drawable.ic_add),
+                contentDescription = stringResource(R.string.fab_add_content_description),
+                tint = OnLime
+            )
+        }
     }
 }
 
 @Composable
-private fun AddIncomeButton(
-    buttonsShownPercent: Float,
-    fabStartX: Float,
-    fabStartY: Float,
-    buttonLeftX: Float,
-    sideButtonsY: Float,
-    clickAreaWidth: Int,
-    onAddIncome: () -> Unit,
-) {
-    IvyCircleButton(
-        modifier = Modifier
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-
-                val x = lerp(fabStartX, buttonLeftX, buttonsShownPercent)
-                val y = lerp(
-                    fabStartY,
-                    sideButtonsY - FAB_BUTTON_SIZE.roundToPx(),
-                    buttonsShownPercent
-                )
-
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = x.roundToInt(),
-                        y = y.roundToInt()
-                    )
-                }
-            }
-            .size(FAB_BUTTON_SIZE)
-            .zIndex(200f),
-        icon = R.drawable.ic_income,
-        backgroundGradient = GradientGreen,
-        tint = White,
-        onClick = onAddIncome
-    )
-
-    Text(
-        modifier = Modifier
-            .width(FAB_BUTTON_SIZE + 16.dp)
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = buttonLeftX.roundToInt() - 8.dp.roundToPx(),
-                        y = (sideButtonsY + 12.dp.toPx()).roundToInt()
-                    )
-                }
-            }
-            .alpha(buttonsShownPercent)
-            .clickableNoIndication(rememberInteractionSource()) {
-                onAddIncome()
-            }
-            .zIndex(200f),
-        text = stringResource(R.string.add_income_uppercase),
-        style = UI.typo.c.style(
-            color = UI.colors.pureInverse,
-            fontWeight = FontWeight.ExtraBold,
-            textAlign = TextAlign.Center
-        )
-    )
-
-    // Click area
-    Spacer(
-        modifier = Modifier
-            .size(
-                width = clickAreaWidth.toDensityDp(),
-                height = TRN_BUTTON_CLICK_AREA_HEIGHT
-            )
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = 0,
-                        y = sideButtonsY.roundToInt() - FAB_BUTTON_SIZE.roundToPx() - 16.dp.roundToPx()
-                    )
-                }
-            }
-            .zIndex(199f)
-            .clickableNoIndication(rememberInteractionSource()) {
-                onAddIncome()
-            }
-    )
-}
-
-@Composable
-private fun AddExpenseButton(
-    buttonsShownPercent: Float,
-    fabStartX: Float,
-    fabStartY: Float,
-    buttonCenterY: Float,
-    clickAreaWidth: Int,
-    onAddExpense: () -> Unit,
-) {
-    IvyCircleButton(
-        modifier = Modifier
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-
-                val y =
-                    lerp(
-                        fabStartY,
-                        buttonCenterY - FAB_BUTTON_SIZE.roundToPx(),
-                        buttonsShownPercent
-                    )
-
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = fabStartX.roundToInt(),
-                        y = y.roundToInt()
-                    )
-                }
-            }
-            .size(FAB_BUTTON_SIZE)
-            .zIndex(200f),
-        icon = R.drawable.ic_expense,
-        backgroundGradient = gradientExpenses(),
-        horizontalGradient = false,
-        tint = White,
-        onClick = onAddExpense
-    )
-
-    Text(
-        modifier = Modifier
-            .width(FAB_BUTTON_SIZE + 16.dp)
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = fabStartX.roundToInt() - 8.dp.roundToPx(),
-                        y = (buttonCenterY + 12.dp.toPx()).roundToInt()
-                    )
-                }
-            }
-            .alpha(buttonsShownPercent)
-            .clickableNoIndication(rememberInteractionSource()) {
-                onAddExpense()
-            }
-            .zIndex(200f),
-        text = stringResource(R.string.add_expense_uppercase),
-        style = UI.typo.c.style(
-            color = UI.colors.pureInverse,
-            fontWeight = FontWeight.ExtraBold,
-            textAlign = TextAlign.Center
-        )
-    )
-
-    // Click area
-    Spacer(
-        modifier = Modifier
-            .size(
-                width = clickAreaWidth.toDensityDp(),
-                height = TRN_BUTTON_CLICK_AREA_HEIGHT
-            )
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = clickAreaWidth,
-                        y = buttonCenterY.roundToInt() - FAB_BUTTON_SIZE.roundToPx() - 16.dp.roundToPx()
-                    )
-                }
-            }
-            .zIndex(199f)
-            .clickableNoIndication(rememberInteractionSource()) {
-                onAddExpense()
-            }
-    )
-}
-
-@Composable
-private fun AddTransferButton(
-    buttonsShownPercent: Float,
-    fabStartX: Float,
-    fabStartY: Float,
-    buttonRightX: Float,
-    sideButtonsY: Float,
-    clickAreaWidth: Int,
-    onAddTransfer: () -> Unit,
-) {
-    IvyCircleButton(
-        modifier = Modifier
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-
-                val x = lerp(fabStartX, buttonRightX, buttonsShownPercent)
-                val y = lerp(
-                    fabStartY,
-                    sideButtonsY - FAB_BUTTON_SIZE.roundToPx(),
-                    buttonsShownPercent
-                )
-
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = x.roundToInt(),
-                        y = y.roundToInt()
-                    )
-                }
-            }
-            .size(FAB_BUTTON_SIZE)
-            .zIndex(200f),
-        icon = R.drawable.ic_transfer,
-        backgroundGradient = GradientIvy,
-        tint = OnLime,
-        onClick = onAddTransfer
-    )
-
-    Text(
-        modifier = Modifier
-            .width(FAB_BUTTON_SIZE + 16.dp)
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = buttonRightX.roundToInt() - 8.dp.roundToPx(),
-                        y = (sideButtonsY + 12.dp.toPx()).roundToInt()
-                    )
-                }
-            }
-            .alpha(buttonsShownPercent)
-            .clickableNoIndication(rememberInteractionSource()) {
-                onAddTransfer()
-            }
-            .zIndex(200f),
-        text = stringResource(R.string.account_transfer),
-        style = UI.typo.c.style(
-            color = UI.colors.pureInverse,
-            fontWeight = FontWeight.ExtraBold,
-            textAlign = TextAlign.Center
-        )
-    )
-
-    // Click area
-    Spacer(
-        modifier = Modifier
-            .size(
-                width = clickAreaWidth.toDensityDp(),
-                height = TRN_BUTTON_CLICK_AREA_HEIGHT
-            )
-            .layout { measurable, constraints ->
-                val placeable = measurable.measure(constraints)
-
-                layout(placeable.width, placeable.height) {
-                    placeable.place(
-                        x = 2 * clickAreaWidth,
-                        y = sideButtonsY.roundToInt() - FAB_BUTTON_SIZE.roundToPx() - 16.dp.roundToPx()
-                    )
-                }
-            }
-            .zIndex(199f)
-            .clickableNoIndication(rememberInteractionSource()) {
-                onAddTransfer()
-            }
-    )
-}
-
-@Composable
-private fun RowScope.Tab(
+private fun ActionItem(
+    label: String,
     @DrawableRes icon: Int,
-    name: String,
-    selected: Boolean,
-    selectedColor: Color,
-    weight: Float = 1f,
+    color: Color,
+    testTag: String,
     onClick: () -> Unit,
 ) {
     Row(
         modifier = Modifier
-            .weight(weight)
-            .clip(UI.shapes.rFull)
+            .clip(RoundedCornerShape(28.dp))
             .clickable(onClick = onClick)
-            .padding(top = 12.dp, bottom = 16.dp)
-            .testTag(name.lowercase()),
-        horizontalArrangement = Arrangement.Center,
+            .testTag(testTag),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        IvyIcon(
-            icon = icon,
-            tint = if (selected) selectedColor else UI.colors.pureInverse
+        Text(
+            modifier = Modifier
+                .clip(RoundedCornerShape(14.dp))
+                .background(UI.colors.medium)
+                .border(1.dp, UI.colors.pureInverse.copy(alpha = 0.08f), RoundedCornerShape(14.dp))
+                .padding(horizontal = 14.dp, vertical = 8.dp),
+            text = label,
+            style = UI.typo.b2.style(
+                color = UI.colors.pureInverse,
+                fontWeight = FontWeight.SemiBold
+            )
         )
-
-        if (selected) {
-            Spacer(modifier = Modifier.width(4.dp))
-
-            Text(
-                text = name,
-                maxLines = 1,
-                style = UI.typo.c.style(
-                    fontWeight = FontWeight.Bold,
-                    color = selectedColor
-                )
+        Spacer(Modifier.width(12.dp))
+        Box(
+            modifier = Modifier
+                .size(44.dp)
+                .clip(CircleShape)
+                .background(color),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                modifier = Modifier.size(22.dp),
+                painter = painterResource(icon),
+                contentDescription = null,
+                tint = OnLime
             )
         }
+    }
+}
+
+@Composable
+private fun NavBar(
+    modifier: Modifier,
+    tab: MainTab,
+    moreOpen: Boolean,
+    selectTab: (MainTab) -> Unit,
+    onOpenMore: () -> Unit,
+) {
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .background(UI.colors.medium)
+            .navigationBarsPadding()
+            // swallow taps so they never reach the screen under the bar
+            .clickableNoIndication(rememberInteractionSource()) { }
+    ) {
+        Box(
+            Modifier
+                .fillMaxWidth()
+                .height(1.dp)
+                .background(UI.colors.pureInverse.copy(alpha = 0.07f))
+        )
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(NAV_BAR_HEIGHT)
+                .padding(horizontal = 8.dp),
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            NavItem(
+                icon = R.drawable.ic_home,
+                label = stringResource(R.string.home),
+                selected = tab == MainTab.HOME && !moreOpen,
+                testTag = "home"
+            ) { selectTab(MainTab.HOME) }
+
+            NavItem(
+                icon = R.drawable.ic_analytics,
+                label = stringResource(R.string.analytics),
+                selected = tab == MainTab.ANALYTICS && !moreOpen,
+                testTag = "analytics"
+            ) { selectTab(MainTab.ANALYTICS) }
+
+            NavItem(
+                icon = R.drawable.ic_accounts,
+                label = stringResource(R.string.accounts),
+                selected = tab == MainTab.ACCOUNTS && !moreOpen,
+                testTag = "accounts"
+            ) { selectTab(MainTab.ACCOUNTS) }
+
+            NavItem(
+                icon = R.drawable.ws_gear,
+                label = stringResource(R.string.more),
+                selected = moreOpen,
+                testTag = "more"
+            ) { onOpenMore() }
+        }
+    }
+}
+
+@Composable
+private fun RowScope.NavItem(
+    @DrawableRes icon: Int,
+    label: String,
+    selected: Boolean,
+    testTag: String,
+    onClick: () -> Unit,
+) {
+    val brand = brandColor()
+    val tint by animateColorAsState(
+        targetValue = if (selected) brand else UI.colors.gray,
+        animationSpec = tween(220),
+        label = "tint"
+    )
+    val pill by animateColorAsState(
+        targetValue = if (selected) brand.copy(alpha = 0.16f) else Color.Transparent,
+        animationSpec = tween(220),
+        label = "pill"
+    )
+    val pillWidth by animateDpAsState(
+        targetValue = if (selected) 60.dp else 40.dp,
+        animationSpec = tween(220),
+        label = "pillWidth"
+    )
+
+    Column(
+        modifier = Modifier
+            .weight(1f)
+            .fillMaxHeight()
+            .clip(RoundedCornerShape(18.dp))
+            .clickable(onClick = onClick)
+            .testTag(testTag),
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.Center
+    ) {
+        Box(
+            modifier = Modifier
+                .width(pillWidth)
+                .height(30.dp)
+                .clip(CircleShape)
+                .background(pill),
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                modifier = Modifier.size(22.dp),
+                painter = painterResource(icon),
+                contentDescription = label,
+                tint = tint
+            )
+        }
+        Spacer(Modifier.height(2.dp))
+        Text(
+            text = label,
+            maxLines = 1,
+            style = UI.typo.c.style(
+                color = tint,
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
+            )
+        )
     }
 }

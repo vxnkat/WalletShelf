@@ -16,35 +16,29 @@ import com.ivy.ui.R
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 abstract class IvyWalletDesign : IvyDesign {
     companion object {
-        const val OPEN_SANS_BASELINE_SHIFT = 0.075f
-        const val RALEWAY_BASELINE_SHIFT = 0.2f
+        const val OPEN_SANS_BASELINE_SHIFT = 0f
+        const val RALEWAY_BASELINE_SHIFT = 0f
     }
 
     @Deprecated("Old design system. Use `:ivy-design` and Material3")
     override fun typography(): IvyTypography {
-        val openSans = FontFamily(
-            Font(R.font.opensans_regular, FontWeight.Normal),
-            Font(R.font.opensans_regular, FontWeight.Medium),
-            Font(R.font.opensans_bold, FontWeight.Black),
-            Font(R.font.opensans_semibold, FontWeight.SemiBold),
-            Font(R.font.opensans_bold, FontWeight.Bold),
-            Font(R.font.opensans_extrabold, FontWeight.ExtraBold),
+        // WalletShelf uses Poppins everywhere, like Cove Up, so the two apps feel like one family
+        val poppins = FontFamily(
+            Font(R.font.poppins_regular, FontWeight.Normal),
+            Font(R.font.poppins_regular, FontWeight.Light),
+            Font(R.font.poppins_medium, FontWeight.Medium),
+            Font(R.font.poppins_semibold, FontWeight.SemiBold),
+            Font(R.font.poppins_bold, FontWeight.Bold),
+            Font(R.font.poppins_bold, FontWeight.ExtraBold),
+            Font(R.font.poppins_bold, FontWeight.Black),
         )
+        val openSans = poppins
+        val raleWay = poppins
 
-        val raleWay = FontFamily(
-            Font(R.font.raleway_regular, FontWeight.Normal),
-            Font(R.font.raleway_medium, FontWeight.Medium),
-            Font(R.font.raleway_black, FontWeight.Black),
-            Font(R.font.raleway_light, FontWeight.Light),
-            Font(R.font.raleway_semibold, FontWeight.SemiBold),
-            Font(R.font.raleway_bold, FontWeight.Bold),
-            Font(R.font.raleway_extrabold, FontWeight.ExtraBold),
-        )
-
-        val h1 = 40.sp
-        val h2 = 32.sp
-        val b1 = 20.sp
-        val b2 = 16.sp
+        val h1 = 34.sp
+        val h2 = 28.sp
+        val b1 = 18.sp
+        val b2 = 15.sp
         val c = 12.sp
 
         return object : IvyTypography {

@@ -28,16 +28,21 @@
 ## 📝 Release notes
 
 ### 🟢 New
-- Edit this list before you tag, or edit the release page afterwards.
+- **More** tab with Settings, Categories, Planned payments, Budgets, Loans, Reports, Search, Theme and Share
+- Compact **+** button at the bottom-right with Add income, Add expense and Account transfer
+- Savings goal card on Home
 
 ### 🔵 Improved
--
+- Brand-new "Ink & Volt" colour palette for Light and Dark themes
+- Poppins font everywhere
+- Balanced four-tab bottom bar with clear active states and smooth transitions
+- Tonal income and expense cards, unified account and transaction cards
 
 ### 🟠 Changed
--
+- The top-right arrow menu now lives in the More tab
 
 ### 🔴 Fixed
--
+- Uneven spacing and inconsistent card styling across screens
 
 ---
 
