@@ -172,8 +172,8 @@ jobs:
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ steps.version.outputs.tag }}
-          name: WalletShelf ${{ steps.version.outputs.tag }}
+          tag_name: ${{ inputs.tag }}
+          name: WalletShelf ${{ inputs.tag }}
           body_path: release-notes.md
           generate_release_notes: true
           make_latest: true
