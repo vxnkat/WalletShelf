@@ -1,117 +1,231 @@
-<div align="center">
+ <div align="center">
 
 <img src="docs/icon.png" width="120" alt="WalletShelf icon">
 
 # WalletShelf
 
-**Your private, offline wallet for accounts, income and spending, in a fast, native Android app.**  
-No account. No ads. No internet permission. One APK.
+### Your money. Your device. Your privacy.
 
-<p><img src="https://img.shields.io/badge/release-v1.0.0-0D0D0D?style=flat-square&labelColor=6B7280" alt="release v1.0.0"> <img src="https://img.shields.io/badge/platform-Android%209.0%2B-0D0D0D?style=flat-square&labelColor=6B7280" alt="platform Android 9.0+"> <img src="https://img.shields.io/badge/internet-not%20needed-0D0D0D?style=flat-square&labelColor=6B7280" alt="internet not needed"> <img src="https://img.shields.io/badge/license-GPL--3.0-0D0D0D?style=flat-square&labelColor=6B7280" alt="license GPL-3.0"> <img src="https://img.shields.io/badge/built%20with-Kotlin%20%2B%20Compose-0D0D0D?style=flat-square&labelColor=6B7280" alt="built with Kotlin + Compose"></p>
+**A private, offline-first wallet for managing accounts, income and expenses.**
+
+No account. No ads. No tracking. No internet permission. Just one native Android app.
+
+<p>
+  <img src="https://img.shields.io/badge/version-1.0.0-0D0D0D?style=flat-square&labelColor=84CC16" alt="Version 1.0.0">
+  <img src="https://img.shields.io/badge/Android-9.0%2B-0D0D0D?style=flat-square&labelColor=84CC16" alt="Android 9.0+">
+  <img src="https://img.shields.io/badge/privacy-100%25%20offline-0D0D0D?style=flat-square&labelColor=84CC16" alt="Offline">
+  <img src="https://img.shields.io/badge/license-GPL--3.0-0D0D0D?style=flat-square&labelColor=84CC16" alt="GPL 3.0">
+  <img src="https://img.shields.io/badge/Kotlin-Jetpack%20Compose-0D0D0D?style=flat-square&labelColor=84CC16" alt="Kotlin and Compose">
+</p>
+
+**Designed & Developed by [VXNКAT](https://github.com/vxnkat)**
+
+[Download](#install) · [Features](#features) · [Privacy](#privacy) · [Credits](#credits--license)
 
 </div>
 
 ---
 
-<!--
-Add your screenshots here. Put the images in the docs folder, then uncomment:
+## Overview
 
-<p align="center">
-  <img src="docs/screenshot-home.png" width="230">
-  <img src="docs/screenshot-analytics.png" width="230">
-  <img src="docs/screenshot-settings.png" width="230">
-</p>
--->
+WalletShelf is a privacy-focused personal finance application designed to keep your financial life organised without depending on cloud services, online accounts or unnecessary permissions.
 
-## What is WalletShelf?
+Manage your bank accounts, cash, cards, income, expenses, budgets and transfers — all from one clean, native Android experience.
 
-WalletShelf keeps track of your money in one place on your phone. Create your bank, cash and card accounts, add your income and expenses, and see your balances and spending at a glance. Everything stays on the phone until you decide to export it. It works completely offline.
+Your financial information stays on your device. You decide when and where to export or share it.
 
-## What is new in v1.0.0
+**Private by architecture. Simple by design.**
 
-- **First release.** WalletShelf is based on the open-source Ivy Wallet and rebuilt as its own app, with a black and lime look.
-- **Analytics tab.** A new tab in the bottom bar shows your spending by category and over time, for 7 days, 30 days, 90 days or 12 months.
-- **Export the last 30 days.** One tap in *Settings > Data* saves your last 30 days of records as a CSV file.
-- **New Settings.** The app icon, the name and an **Offline** badge sit at the top, with a Dark, Light or System theme selector right below.
-- **Offline for real.** The internet permission, analytics and crash reporting of the original app are gone.
+## What's new in v1.0.0
+
+The first official WalletShelf release introduces its own identity, refined interface and additional functionality.
+
+- **New identity:** An independent WalletShelf application with a distinctive black-and-lime visual design.
+- **Analytics dashboard:** A dedicated bottom-navigation tab for tracking spending patterns, income and category breakdowns.
+- **Flexible reporting:** Export the last 30 days of financial records to CSV directly from Settings.
+- **Refined Settings:** Redesigned app information, offline indicator and Dark, Light and System theme selection.
+- **Privacy improvements:** Removed internet permission, analytics and crash-reporting integrations inherited from the original project.
 
 ## Features
 
-| | |
-| --- | --- |
-| **Private by design** | Your data lives inside the app's own hidden storage. Nothing is uploaded, and the app has **no internet permission**. |
-| **Accounts and balances** | Create bank, cash and card accounts in any currency and follow every balance. Adjust a balance, transfer money between accounts and see the totals on Home. |
-| **Income, expenses and transfers** | Add a transaction in a few taps, with a category, a note, a date and an account. |
-| **Analytics** | The new Analytics tab shows what you spent, your income, the average per day, a chart over time and a breakdown by category. |
-| **Categories** | Make your own categories with their own colours and icons. |
-| **Budgets, planned payments and loans** | Set budgets, schedule payments that repeat, and keep track of money you lent or borrowed. |
-| **Export to CSV** | Export the **last 30 days** or **everything** from Settings, and share the file wherever you like. |
-| **Backup and import** | Back up all your data to one ZIP and import it later, or import a CSV file. |
-| **Dark, Light and System themes** | Pick a theme in Settings. The default look is black with a lime accent. |
-| **App lock** | Lock the app with your fingerprint or the phone's screen lock. |
-| **Hide amounts** | Hide your balance or your income, and tap to reveal them for a few seconds. |
-| **Home screen widgets** | Add a transaction or see your balance from the home screen. |
-| **Settings like Cove Up** | The same boxes and menu: About this app, Source code, Check for updates, App tour and Buy me a coffee. |
-| **Check for updates** | A row in Settings and About that opens the Releases page. |
-| **App tour** | A short guide, with a Skip button, any time you want it again. |
+| Feature | Description |
+|:--|:--|
+| **Private by design** | No internet permission, cloud syncing or analytics. Your data remains in local app storage. |
+| **Accounts & balances** | Manage bank, cash and card accounts in different currencies. |
+| **Transactions** | Record income, expenses and transfers with categories, notes and dates. |
+| **Analytics** | Explore spending, income, daily averages, time-based charts and category breakdowns. |
+| **Custom categories** | Create your own categories with individual colours and icons. |
+| **Budgets & payments** | Manage budgets, recurring payments and planned expenses. |
+| **Loans** | Keep track of money you lend and borrow. |
+| **CSV export** | Export the last 30 days or your complete transaction history. |
+| **Backup & restore** | Back up your information into a ZIP archive and import it later. |
+| **Theme system** | Choose Dark, Light or System appearance. |
+| **App lock** | Protect access using fingerprint authentication or your device's screen lock. |
+| **Amount privacy** | Temporarily hide balances and income figures. |
+| **Home screen widgets** | Access balance information and transaction shortcuts. |
+| **App tour** | Explore the application's features with a guided introduction. |
+| **Update access** | Open the project's GitHub Releases page directly from Settings. |
+
+## Screenshots
+
+<p align="center">
+  <!-- Add your actual screenshots here -->
+  <img src="docs/screenshot-home.png" width="230" alt="WalletShelf Home" />
+  <img src="docs/screenshot-analytics.png" width="230" alt="WalletShelf Analytics" />
+  <img src="docs/screenshot-settings.png" width="230" alt="WalletShelf Settings" />
+</p>
 
 ## Install
 
-1. Open the **Releases** page of this repository and download **WalletShelf-v1.0.0.apk** (or the newest version).
-2. Open the file on your phone. If Android asks, allow installs from your browser or file manager.
-3. Open **WalletShelf**, create your first account and start adding transactions.
+1. Visit the [WalletShelf Releases](https://github.com/vxnkat/WalletShelf/releases) page.
+2. Download the latest `WalletShelf` APK.
+3. Open the downloaded APK on your Android device.
+4. If prompted, allow installation from that source.
+5. Launch WalletShelf and create your first account.
 
-> **Updating?** Just open the new APK. It installs over the old app and keeps all your data, because every release is signed with the same key and has a higher version number.
+**Updating from an earlier version?**
 
-## Build it yourself
+Install the newer APK over your existing installation. Your existing app data should remain intact when the package identity and signing key remain unchanged and the new version code is higher.
 
-You need JDK 17 and the Android SDK, or just open the folder in Android Studio.
+## Build from source
+
+WalletShelf is built using Kotlin, Jetpack Compose and Material 3.
+
+**Requirements**
+- JDK 17
+- Android SDK
+- Gradle Wrapper
+
+Build the release APK:
 
 ```bash
 ./gradlew :app:assembleRelease
-# APK: app/build/outputs/apk/release/app-release.apk
 ```
 
-Without your own signing key the release APK is signed with the debug key so you can still install it. Use a real key for anything you publish (see *Signing* below).
+Output:
 
-## Signing
+```text
+app/build/outputs/apk/release/app-release.apk
+```
 
-Every release **must** be signed with the same key, otherwise Android will not install it over the old one.
+A locally built release may use a debug signing key if no release signing configuration is supplied. For distributable releases, configure your own signing key.
 
-1. Create the key once and keep the file safe (back it up, if you lose it you cannot update the app):
+## Release signing
 
-   ```bash
-   keytool -genkeypair -v -keystore walletshelf.jks -alias walletshelf -keyalg RSA -keysize 2048 -validity 36500
-   ```
+All published versions must use the same signing identity to support normal in-place Android updates.
 
-2. Turn it into text. Windows: `powershell -Command "[Convert]::ToBase64String([IO.File]::ReadAllBytes('walletshelf.jks')) | Set-Clipboard"` (copies it to the clipboard). Linux/macOS: `base64 -w 0 walletshelf.jks`.
-3. Add four repository secrets (*Settings > Secrets and variables > Actions*): `KEYSTORE_BASE64`, `KEYSTORE_PASSWORD`, `KEY_ALIAS` and `KEY_PASSWORD`.
-
-## Publish a release
-
-**Every commit** pushed to `main` builds a signed APK and refreshes the **Latest build** pre-release (`WalletShelf-latest.apk`).  
-**Every version tag** builds the signed APK and publishes a colour-coded release as `WalletShelf-<tag>.apk`:
+**Create your signing key once:**
 
 ```bash
-git tag v1.0.1
-git push origin v1.0.1
+keytool -genkeypair -v \
+  -keystore walletshelf.jks \
+  -alias walletshelf \
+  -keyalg RSA \
+  -keysize 2048 \
+  -validity 36500
 ```
 
-The tag sets the version name (`v1.2.3` becomes `1.2.3`). The version code is the workflow run number, so it goes up with every build and each APK installs over the one before it.
+Keep your keystore and passwords securely backed up.
+
+**GitHub Actions configuration**
+
+Add the following repository secrets:
+
+| Secret | Purpose |
+|:--|:--|
+| `KEYSTORE_BASE64` | Base64-encoded signing keystore |
+| `KEYSTORE_PASSWORD` | Keystore password |
+| `KEY_ALIAS` | Signing key alias |
+| `KEY_PASSWORD` | Signing key password |
+
+Never commit your keystore, passwords or signing credentials to the repository.
+
+## Automated releases
+
+WalletShelf uses GitHub Actions for automated Android builds.
+
+- **Main branch:** Every commit pushed to `main` builds a signed APK and refreshes the `Latest build` pre-release, provided the workflow is configured for this behaviour.
+- **Version releases:** Publishing a version tag triggers the corresponding release build.
+
+Example version naming:
+
+| Version | Purpose |
+|:--|:--|
+| `v1.0.0` | Initial release |
+| `v1.0.1` | Bug fixes |
+| `v1.1.0` | Feature updates |
+| `v2.0.0` | Major release |
+
+The workflow generates version names and version codes according to its configuration.
+
+Find published builds here:
+
+**[GitHub Releases →](https://github.com/vxnkat/WalletShelf/releases)**
 
 ## Privacy
 
-WalletShelf has no internet permission, no analytics, no crash reporting and no accounts. Your data stays in the app's private storage on your phone. Exports, backups and shared files go only where you send them.
+Privacy isn't an optional feature of WalletShelf. It's a core design principle.
 
-## Support the project
+- No account registration.
+- No cloud storage.
+- No analytics.
+- No crash reporting.
+- No internet permission.
+- No background data transmission.
 
-If WalletShelf is useful to you, you can buy me a coffee from *Settings > Buy me a coffee* inside the app. It shows a QR you can scan with any UPI app.
+Financial information stays inside the application's private storage on your device.
+
+Exports, backups and shared files are handled only when you explicitly choose to create or share them.
+
+**Your financial data belongs to you.**
+
+## Project credits
+
+WalletShelf is an independently branded and modified application based on the open-source **[Ivy Wallet](https://github.com/Ivy-Apps/ivy-wallet)** project.
+
+The application has been adapted with its own visual identity, interface refinements, privacy-focused changes and additional functionality.
+
+Original project contributors retain their respective credits.
+
+## Developer
+
+<div align="center">
+
+<a href="https://github.com/vxnkat">
+  <img src="https://github.com/vxnkat.png" width="110" alt="Vxnkat GitHub avatar">
+</a>
+
+### Vxnkat
+
+**Independent Developer · Android & Full-Stack Development**
+
+Building digital experiences with a focus on privacy, functionality and thoughtful design.
+
+[GitHub Profile](https://github.com/vxnkat) · [GitHub Projects](https://github.com/vxnkat?tab=repositories)
+
+*Designed, customised and maintained by Vxnkat.*
+
+</div>
 
 ## Credits & license
 
-Designed and developed by **Vxnkat** ([@vxnkat](https://github.com/vxnkat)).  
-Released under the **GNU GPL v3** (see `LICENSE`).
+- **Original project:** [Ivy Wallet](https://github.com/Ivy-Apps/ivy-wallet)
+- **Developer:** [Vxnkat](https://github.com/vxnkat)
+- **UI framework:** Jetpack Compose
+- **Design system:** Material 3
+- **Barcode library:** [ZXing](https://github.com/zxing/zxing)
+- **License:** GNU General Public License v3.0
 
-WalletShelf is a modified version of the open-source [Ivy Wallet](https://github.com/Ivy-Apps/ivy-wallet), which is also GPL-3.0. See `NOTICE.md`.
+WalletShelf is distributed under the GPL-3.0 license. See [`LICENSE`](LICENSE) and [`NOTICE.md`](NOTICE.md) for licensing and attribution details.
 
-Built with Jetpack Compose and Material 3 and [ZXing](https://github.com/zxing/zxing) (Apache 2.0).
+---
+
+<div align="center">
+
+**WalletShelf**
+
+*Less noise. More clarity. Complete privacy.*
+
+Made with care by **[Vxnkat](https://github.com/vxnkat)**.
+
+</div>
