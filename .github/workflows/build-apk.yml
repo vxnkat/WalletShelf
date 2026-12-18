@@ -166,7 +166,7 @@ jobs:
             -e "s/{{VERSION}}/$RELEASE_VERSION/g" \
             -e "s/{{CODE}}/$VERSION_CODE/g" \
             -e "s/{{APK}}/$APK_FILE/g" \
-            release-template.md > release-notes.md
+            .github/release-template.md > release-notes.md
 
       # ---------- Publish GitHub Release ----------
       - name: Publish GitHub Release
