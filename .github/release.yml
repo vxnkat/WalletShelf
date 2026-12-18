@@ -1,0 +1,10 @@
+changelog:
+  categories:
+    - title: 🟢 New
+      labels: [feature, enhancement]
+    - title: 🔴 Fixed
+      labels: [bug, fix]
+    - title: 🟠 Changed
+      labels: [change, breaking]
+    - title: 🔵 Other changes
+      labels: ["*"]
