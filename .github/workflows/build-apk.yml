@@ -3,11 +3,6 @@ name: Build APK
 # Every push to main -> builds a signed APK and updates the rolling "Latest build" pre-release
 # Run workflow      -> enter a version tag (for example v1.0.0) and publish a proper release
 on:
-  push:
-    branches: [main]
-    paths-ignore:
-      - '**.md'
-      - 'docs/**'
   workflow_dispatch:
     inputs:
       tag:
