@@ -176,7 +176,7 @@ jobs:
               -e "s/{{VERSION}}/${{ steps.version.outputs.name }}/g" \
               -e "s/{{CODE}}/${{ steps.version.outputs.code }}/g" \
               -e "s/{{APK}}/${{ steps.apk.outputs.file }}/g" \
-              release-template.md > release-notes.md
+              .github/release-template.md > release-notes.md
 
       - name: Publish GitHub Release
         if: steps.version.outputs.kind == 'release'
