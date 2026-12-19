@@ -20,9 +20,9 @@ fun IvyMaterial3Theme(
 
 private fun ivyLightColorScheme(): ColorScheme = ColorScheme(
     primary = IvyColors.Purple.primary,
-    onPrimary = IvyColors.Black,
+    onPrimary = IvyColors.White,
     primaryContainer = IvyColors.Purple.light,
-    onPrimaryContainer = IvyColors.Black,
+    onPrimaryContainer = IvyColors.White,
     inversePrimary = IvyColors.Purple.dark,
     secondary = IvyColors.Violet.primary,
     onSecondary = IvyColors.Black,
@@ -55,9 +55,9 @@ private fun ivyLightColorScheme(): ColorScheme = ColorScheme(
 
 private fun ivyDarkColorScheme(isTrueBlack: Boolean): ColorScheme = ColorScheme(
     primary = IvyColors.Purple.primary,
-    onPrimary = IvyColors.Black,
+    onPrimary = IvyColors.White,
     primaryContainer = IvyColors.Purple.light,
-    onPrimaryContainer = IvyColors.Black,
+    onPrimaryContainer = IvyColors.White,
     inversePrimary = IvyColors.Purple.dark,
     secondary = IvyColors.Violet.primary,
     onSecondary = IvyColors.Black,

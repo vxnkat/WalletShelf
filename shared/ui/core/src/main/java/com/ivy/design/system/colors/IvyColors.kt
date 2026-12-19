@@ -5,13 +5,13 @@ import androidx.compose.ui.graphics.Color
 
 @Immutable
 object IvyColors {
-    val White = Color(0xFFF6F8F3)
-    val ExtraLightGray = Color(0xFFE6ECE2)
-    val LightGray = Color(0xFFC4CCC8)
-    val Gray = Color(0xFF7B8793)
-    val DarkGray = Color(0xFF242C34)
-    val ExtraDarkGray = Color(0xFF192028)
-    val Black = Color(0xFF0F1318)
+    val White = Color(0xFFF5F7FF)
+    val ExtraLightGray = Color(0xFFE7ECFA)
+    val LightGray = Color(0xFFC3CBDC)
+    val Gray = Color(0xFF7B869E)
+    val DarkGray = Color(0xFF1A2236)
+    val ExtraDarkGray = Color(0xFF0F1626)
+    val Black = Color(0xFF070A12)
     val TrueBlack = Color(0xFF000000)
 
     val Red = ColorShades(
@@ -51,22 +51,22 @@ object IvyColors {
         extraDark = Color(0xFF14493A),
     )
     val Blue = ColorShades(
-        extraLight = Color(0xFFD5DEFF),
-        light = Color(0xFFB4C4FF),
-        kindaLight = Color(0xFF8FA8FF),
-        primary = Color(0xFF6B8CFF),
-        kindaDark = Color(0xFF5674D9),
-        dark = Color(0xFF34479B),
-        extraDark = Color(0xFF1D2759),
+        extraLight = Color(0xFFE0F4FE),
+        light = Color(0xFFBAE6FD),
+        kindaLight = Color(0xFF7DD3FC),
+        primary = Color(0xFF38BDF8),
+        kindaDark = Color(0xFF1FA3E0),
+        dark = Color(0xFF0C6FA6),
+        extraDark = Color(0xFF0C4A6E),
     )
     val Purple = ColorShades(
-        extraLight = Color(0xFFF1FBC4),
-        light = Color(0xFFE7FAA8),
-        kindaLight = Color(0xFFD9F66E),
-        primary = Color(0xFFC6F135),
-        kindaDark = Color(0xFFA6CC2B),
-        dark = Color(0xFF6F8F10),
-        extraDark = Color(0xFF3A4A08),
+        extraLight = Color(0xFFE3EAFF),
+        light = Color(0xFFC9D6FF),
+        kindaLight = Color(0xFF9DB6FF),
+        primary = Color(0xFF3D6BFF),
+        kindaDark = Color(0xFF2F55D6),
+        dark = Color(0xFF1E3FA8),
+        extraDark = Color(0xFF10256A),
     )
     val Violet = ColorShades(
         extraLight = Color(0xFFE0D6FF),

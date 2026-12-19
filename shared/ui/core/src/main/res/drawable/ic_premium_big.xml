@@ -20,7 +20,7 @@
             android:color="#FFAA99FF" />
         <item
             android:offset="1"
-            android:color="#FFB8E81F" />
+            android:color="#FF3D6BFF" />
       </gradient>
     </aapt:attr>
   </path>

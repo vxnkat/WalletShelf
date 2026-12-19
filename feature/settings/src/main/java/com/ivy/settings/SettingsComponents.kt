@@ -40,7 +40,7 @@ import com.ivy.wallet.ui.theme.OnLime
 
 /** Lime on a light background is hard to read, so the light theme uses a deeper olive. */
 @Composable
-internal fun brandText(): Color = if (UI.colors.isLight) Color(0xFF5E7A00) else Ivy
+internal fun brandText(): Color = if (UI.colors.isLight) Color(0xFF2A52D6) else Ivy
 
 /** The rounded "box" every group of settings sits in (same look as the Cove Up settings boxes). */
 @Composable

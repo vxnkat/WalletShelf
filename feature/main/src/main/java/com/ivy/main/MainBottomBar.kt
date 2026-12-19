@@ -66,15 +66,15 @@ import com.ivy.wallet.ui.theme.Red
 import com.ivy.wallet.ui.theme.modal.AddModalBackHandling
 import java.util.UUID
 
-/** Height of the navigation bar, without the system gesture area. */
-val NAV_BAR_HEIGHT = 64.dp
+/** Height of the floating dock. */
+val NAV_BAR_HEIGHT = 60.dp
 
 /** The compact "+" button. */
 val FAB_BUTTON_SIZE = 52.dp
 
 /** Lime on a light background is hard to read, so the light theme uses a deeper olive. */
 @Composable
-internal fun brandColor(): Color = if (UI.colors.isLight) Color(0xFF4F6B00) else Ivy
+internal fun brandColor(): Color = if (UI.colors.isLight) Color(0xFF2A52D6) else Ivy
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 @Composable
@@ -123,10 +123,16 @@ fun BoxWithConstraintsScope.BottomBar(
         )
     }
 
-    NavBar(
+    Dock(
         modifier = Modifier
-            .align(Alignment.BottomCenter)
-            .zIndex(50f),
+            .align(Alignment.BottomStart)
+            .zIndex(50f)
+            .navigationBarsPadding()
+            .padding(
+                start = 16.dp,
+                end = 16.dp + FAB_BUTTON_SIZE + 12.dp,
+                bottom = 12.dp
+            ),
         tab = tab,
         moreOpen = moreOpen,
         selectTab = {
@@ -145,7 +151,7 @@ fun BoxWithConstraintsScope.BottomBar(
             .align(Alignment.BottomEnd)
             .zIndex(200f)
             .navigationBarsPadding()
-            .padding(end = 16.dp, bottom = NAV_BAR_HEIGHT + 16.dp),
+            .padding(end = 16.dp, bottom = 12.dp + (NAV_BAR_HEIGHT - FAB_BUTTON_SIZE) / 2),
         horizontalAlignment = Alignment.End,
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
@@ -274,74 +280,65 @@ private fun ActionItem(
                 modifier = Modifier.size(22.dp),
                 painter = painterResource(icon),
                 contentDescription = null,
-                tint = OnLime
+                tint = com.ivy.wallet.ui.theme.Black
             )
         }
     }
 }
 
 @Composable
-private fun NavBar(
+private fun Dock(
     modifier: Modifier,
     tab: MainTab,
     moreOpen: Boolean,
     selectTab: (MainTab) -> Unit,
     onOpenMore: () -> Unit,
 ) {
-    Column(
+    val shape = RoundedCornerShape(32.dp)
+    Row(
         modifier = modifier
-            .fillMaxWidth()
-            .background(UI.colors.medium)
-            .navigationBarsPadding()
-            // swallow taps so they never reach the screen under the bar
+            .height(NAV_BAR_HEIGHT)
+            .shadow(12.dp, shape, ambientColor = Color.Black, spotColor = Color.Black)
+            .clip(shape)
+            .background(UI.colors.medium.copy(alpha = 0.96f))
+            .border(1.dp, UI.colors.pureInverse.copy(alpha = 0.08f), shape)
+            // swallow taps so they never reach the screen under the dock
             .clickableNoIndication(rememberInteractionSource()) { }
+            .padding(horizontal = 8.dp),
+        verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
-            Modifier
-                .fillMaxWidth()
-                .height(1.dp)
-                .background(UI.colors.pureInverse.copy(alpha = 0.07f))
-        )
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(NAV_BAR_HEIGHT)
-                .padding(horizontal = 8.dp),
-            verticalAlignment = Alignment.CenterVertically
-        ) {
-            NavItem(
-                icon = R.drawable.ic_home,
-                label = stringResource(R.string.home),
-                selected = tab == MainTab.HOME && !moreOpen,
-                testTag = "home"
-            ) { selectTab(MainTab.HOME) }
+        DockItem(
+            icon = R.drawable.ic_home,
+            label = stringResource(R.string.home),
+            selected = tab == MainTab.HOME && !moreOpen,
+            testTag = "home"
+        ) { selectTab(MainTab.HOME) }
 
-            NavItem(
-                icon = R.drawable.ic_analytics,
-                label = stringResource(R.string.analytics),
-                selected = tab == MainTab.ANALYTICS && !moreOpen,
-                testTag = "analytics"
-            ) { selectTab(MainTab.ANALYTICS) }
+        DockItem(
+            icon = R.drawable.ic_analytics,
+            label = stringResource(R.string.analytics),
+            selected = tab == MainTab.ANALYTICS && !moreOpen,
+            testTag = "analytics"
+        ) { selectTab(MainTab.ANALYTICS) }
 
-            NavItem(
-                icon = R.drawable.ic_accounts,
-                label = stringResource(R.string.accounts),
-                selected = tab == MainTab.ACCOUNTS && !moreOpen,
-                testTag = "accounts"
-            ) { selectTab(MainTab.ACCOUNTS) }
+        DockItem(
+            icon = R.drawable.ic_accounts,
+            label = stringResource(R.string.accounts),
+            selected = tab == MainTab.ACCOUNTS && !moreOpen,
+            testTag = "accounts"
+        ) { selectTab(MainTab.ACCOUNTS) }
 
-            NavItem(
-                icon = R.drawable.ws_gear,
-                label = stringResource(R.string.more),
-                selected = moreOpen,
-                testTag = "more"
-            ) { onOpenMore() }
-        }
+        DockItem(
+            icon = R.drawable.ws_gear,
+            label = stringResource(R.string.more),
+            selected = moreOpen,
+            testTag = "more"
+        ) { onOpenMore() }
     }
 }
 
 @Composable
-private fun RowScope.NavItem(
+private fun RowScope.DockItem(
     @DrawableRes icon: Int,
     label: String,
     selected: Boolean,
@@ -354,50 +351,34 @@ private fun RowScope.NavItem(
         animationSpec = tween(220),
         label = "tint"
     )
-    val pill by animateColorAsState(
-        targetValue = if (selected) brand.copy(alpha = 0.16f) else Color.Transparent,
+    val dot by animateColorAsState(
+        targetValue = if (selected) brand else Color.Transparent,
         animationSpec = tween(220),
-        label = "pill"
-    )
-    val pillWidth by animateDpAsState(
-        targetValue = if (selected) 60.dp else 40.dp,
-        animationSpec = tween(220),
-        label = "pillWidth"
+        label = "dot"
     )
 
     Column(
         modifier = Modifier
             .weight(1f)
             .fillMaxHeight()
-            .clip(RoundedCornerShape(18.dp))
+            .clip(RoundedCornerShape(24.dp))
             .clickable(onClick = onClick)
             .testTag(testTag),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
+        Icon(
+            modifier = Modifier.size(24.dp),
+            painter = painterResource(icon),
+            contentDescription = label,
+            tint = tint
+        )
+        Spacer(Modifier.height(5.dp))
         Box(
             modifier = Modifier
-                .width(pillWidth)
-                .height(30.dp)
+                .size(5.dp)
                 .clip(CircleShape)
-                .background(pill),
-            contentAlignment = Alignment.Center
-        ) {
-            Icon(
-                modifier = Modifier.size(22.dp),
-                painter = painterResource(icon),
-                contentDescription = label,
-                tint = tint
-            )
-        }
-        Spacer(Modifier.height(2.dp))
-        Text(
-            text = label,
-            maxLines = 1,
-            style = UI.typo.c.style(
-                color = tint,
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium
-            )
+                .background(dot)
         )
     }
 }

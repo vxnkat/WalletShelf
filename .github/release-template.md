@@ -4,9 +4,9 @@
 
 # WalletShelf {{TAG}}
 
-![version](https://img.shields.io/badge/version-{{VERSION}}-B8E81F?style=flat-square&labelColor=0D0D0D)
-![android](https://img.shields.io/badge/Android-9.0%2B-B8E81F?style=flat-square&labelColor=0D0D0D)
-![internet](https://img.shields.io/badge/internet-not%20needed-B8E81F?style=flat-square&labelColor=0D0D0D)
+![version](https://img.shields.io/badge/version-{{VERSION}}-3D6BFF?style=flat-square&labelColor=0D0D0D)
+![android](https://img.shields.io/badge/Android-9.0%2B-3D6BFF?style=flat-square&labelColor=0D0D0D)
+![internet](https://img.shields.io/badge/internet-not%20needed-3D6BFF?style=flat-square&labelColor=0D0D0D)
 
 </div>
 
@@ -28,21 +28,20 @@
 ## 📝 Release notes
 
 ### 🟢 New
-- **More** tab with Settings, Categories, Planned payments, Budgets, Loans, Reports, Search, Theme and Share
-- Compact **+** button at the bottom-right with Add income, Add expense and Account transfer
-- Savings goal card on Home
+- Floating dock navigation with a blue active dot, and a round blue **+** button beside it
+- Deep navy-and-blue theme inspired by modern task-app design
 
 ### 🔵 Improved
-- Brand-new "Ink & Volt" colour palette for Light and Dark themes
-- Poppins font everywhere
-- Balanced four-tab bottom bar with clear active states and smooth transitions
-- Tonal income and expense cards, unified account and transaction cards
+- New royal-blue brand colour and navy surfaces in Dark mode, clean blue-on-white in Light mode
+- New app icon: a blue wallet on a shelf
+- Income, expense and account colours tuned for the new palette
 
 ### 🟠 Changed
-- The top-right arrow menu now lives in the More tab
+- The bottom bar now floats above the content instead of sitting in a solid strip
+- The lime accent is replaced by blue everywhere
 
 ### 🔴 Fixed
-- Uneven spacing and inconsistent card styling across screens
+- Text and icon contrast on the brand colour
 
 ---
 

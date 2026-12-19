@@ -11,7 +11,7 @@
 No account. No ads. No tracking. No internet permission. Just one native Android app.
 
 <p>
-  <img src="https://img.shields.io/badge/version-1.0.1-0D0D0D?style=flat-square&labelColor=84CC16" alt="Version 1.0.1">
+  <img src="https://img.shields.io/badge/version-1.0.2-0D0D0D?style=flat-square&labelColor=84CC16" alt="Version 1.0.2">
   <img src="https://img.shields.io/badge/Android-9.0%2B-0D0D0D?style=flat-square&labelColor=84CC16" alt="Android 9.0+">
   <img src="https://img.shields.io/badge/privacy-100%25%20offline-0D0D0D?style=flat-square&labelColor=84CC16" alt="Offline">
   <img src="https://img.shields.io/badge/license-GPL--3.0-0D0D0D?style=flat-square&labelColor=84CC16" alt="GPL 3.0">
@@ -36,7 +36,13 @@ Your financial information stays on your device. You decide when and where to ex
 
 **Private by architecture. Simple by design.**
 
-## What's new in v1.0.1
+## What's new in v1.0.2
+
+- **New theme:** a deep navy-and-blue look inspired by modern task apps, with a royal-blue brand colour, navy surfaces and clean contrast in both Light and Dark modes.
+- **Floating dock:** the bottom bar is now a rounded dock that floats above the content, with a blue dot under the active tab, and the round blue **+** button sits beside it.
+- **New icon:** a blue wallet on a shelf.
+
+## What was new in v1.0.1
 
 A complete visual refresh and a simpler way to get around.
 

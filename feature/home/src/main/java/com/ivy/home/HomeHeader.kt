@@ -377,7 +377,7 @@ private fun RowScope.HeaderCard(
                     modifier = Modifier.size(18.dp),
                     painter = painterResource(icon),
                     contentDescription = null,
-                    tint = OnLime
+                    tint = com.ivy.wallet.ui.theme.Black
                 )
             }
 

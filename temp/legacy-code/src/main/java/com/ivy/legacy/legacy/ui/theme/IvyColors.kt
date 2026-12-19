@@ -15,20 +15,20 @@ import androidx.core.graphics.ColorUtils
 import com.ivy.design.l0_system.UI
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val White = Color(0xFFF6F8F3)
+val White = Color(0xFFF5F7FF)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Black = Color(0xFF0F1318)
+val Black = Color(0xFF070A12)
 
 // Text and icons that sit on top of the lime brand colour
-val OnLime = Color(0xFF0F1318)
+val OnLime = Color(0xFFF5F7FF)
 
 // Primary
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Ivy = Color(0xFFC6F135)
+val Ivy = Color(0xFF3D6BFF)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Blue = Color(0xFF6B8CFF)
+val Blue = Color(0xFF38BDF8)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Green = Color(0xFF3DDC97)
@@ -44,7 +44,7 @@ val Red3 = Color(0xFFFF5CA8)
 
 // Light
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val IvyLight = Color(0xFFE7FAA8)
+val IvyLight = Color(0xFFC9D6FF)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val GreenLight = Color(0xFFBDF3DA)
@@ -60,12 +60,12 @@ val Red3Light = Color(0xFFFFCCE6)
 
 // Dark
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val IvyDark = Color(0xFF55690F)
+val IvyDark = Color(0xFF1E3FA8)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Purple1Dark = Color(0xFF41308F)
 
-val Purple = Color(0xFFC6F135)
+val Purple = Color(0xFF3D6BFF)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val GreenDark = Color(0xFF14604A)
@@ -75,13 +75,13 @@ val OrangeDark = Color(0xFF6E4A12)
 // --------------------------------------------------------------------------------------------------
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val MediumBlack = Color(0xFF192028)
+val MediumBlack = Color(0xFF0F1626)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val Gray = Color(0xFF8793A0)
+val Gray = Color(0xFF8A94AD)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val MediumWhite = Color(0xFFE6ECE2)
+val MediumWhite = Color(0xFFE7ECFA)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val Transparent = Color(0x00000000)
@@ -89,7 +89,7 @@ val Transparent = Color(0x00000000)
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val GradientRed = Gradient(Red, Color(0xFFFFA79D))
 
-val GradientPurple = Gradient(Purple, Color(0xFFE0FA7A))
+val GradientPurple = Gradient(Purple, Color(0xFF7FA0FF))
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 val GradientGreen = Gradient(Green, Color(0xFF7BF0BE))
@@ -98,7 +98,7 @@ val GradientGreen = Gradient(Green, Color(0xFF7BF0BE))
 val GradientOrangeRevert = Gradient(Color(0xFFF2CD9E), Orange)
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
-val GradientIvy = Gradient(Ivy, Color(0xFFE0FA7A))
+val GradientIvy = Gradient(Ivy, Color(0xFF7FA0FF))
 
 @Deprecated("Old design system. Use `:ivy-design` and Material3")
 fun Modifier.gradientCutBackgroundTop(
